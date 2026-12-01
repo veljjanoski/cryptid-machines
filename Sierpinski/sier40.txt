@@ -1,0 +1,42 @@
+; 40-state, 2-symbol Turing machine for the Sierpinski problem below 78557. Start state: f0_0.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state); --- = undefined.
+f0_0   1 R f0_1     | 0 R f0_4
+f0_1   1 R f0_2     | 0 L f0_1
+f0_2   0 R f0_3     | 1 L f0_2
+f0_3   1 L f0_1     | 1 R f0_0
+f0_4   1 R f14_0    | 1 R f0_3
+f14_0  0 R f14_1    | 1 R L4
+f14_1  0 R f14_2    | 1 R f14_3
+f14_2  1 L f14_2    | 1 L f14_0
+f14_3  0 R L4       | 1 R f14_1
+seed25 1 R S        | 0 R L5
+H      0 R seed25   | 0 R R1
+R1     0 R R2       | 1 R R1
+R2     1 R R3       | 1 R R2
+R3     1 L L1       | 1 L gN
+L1     0 L L2       | 1 L L1
+L2     0 L L3       | 1 L L2
+L3     0 R L5       | 1 R L4
+L4     1 R H        | 0 R f14_0
+L5     0 R H        | 0 R W4
+W1     0 L W2       | 0 L W1
+W2     0 L W2       | 1 R W3
+W3     1 R W4       | 1 R gD
+W4     1 L X        | 0 R W2
+X      0 L Dm       | 1 L X
+D0     1 L D1       | 0 R ret
+D1     1 L Dm       | 0 R ret
+ret    0 R S        | 1 R ret
+S      1 R W3       | 1 R H
+gM     0 R gG       | 1 L gB
+gG     1 R gG       | 0 R gH
+gH     1 R gI       | 1 R gH
+gI     0 L gA       | 0 L gL
+gL     1 L gF       | 1 L gL
+gF     1 R gM       | 0 L gF
+gB     0 R gM       | 0 L gB
+gA     1 L gK       | 1 L gA
+gK     1 L L2       | 1 R W2
+gD     0 L W1       | 0 L R3
+gN     0 L gB       | 0 L gN
+Dm     ---          | 1 L D0

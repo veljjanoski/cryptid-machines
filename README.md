@@ -1,0 +1,38 @@
+# Cryptid machines
+
+Small Turing machines that halt on the blank tape if and only if a number-theoretic statement holds, each
+with a Lean 4 proof of that equivalence. Such machines are called cryptids on the
+[bbchallenge wiki](https://wiki.bbchallenge.org/wiki/Cryptids): deciding whether one of them halts would
+settle an open problem.
+
+| Machine | States | The machine halts if and only if | Folder |
+|---|---:|---|---|
+| Sierpiński | 40 | every odd k < 78557 has some n ≥ 1 with k·2ⁿ + 1 prime | [Sierpinski/](Sierpinski/) |
+
+Each folder has the machine's table, the Lean proof and a README with the statement, the earlier machines
+and the credits.
+
+Two earlier machines are in their own repositories:
+[riesel-machine](https://github.com/veljjanoski/riesel-machine) (45 states, the Riesel problem) and
+[odd-perfect-machine](https://github.com/veljjanoski/odd-perfect-machine) (24 states, odd perfect numbers).
+
+## Building
+
+Install [elan](https://github.com/leanprover/elan), then:
+
+```
+lake exe cache get
+lake build
+```
+
+This uses Lean `v4.35.0-rc4` and Mathlib `1f414401` (pinned in `lake-manifest.json`). With the Mathlib cache
+in place, the build takes a few minutes.
+
+## Licence
+
+MIT ([LICENSE](LICENSE)). The files `Machines.lean` are copied from
+[google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) and stay under Apache 2.0 (Google
+LLC; text in [LICENSE-APACHE](LICENSE-APACHE)). Some proof files have parts adapted from Apache 2.0 sources;
+those parts stay under Apache 2.0, and each file header and folder README lists them.
+
+Claude (Anthropic) was used as assistant.
