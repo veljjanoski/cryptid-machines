@@ -17,10 +17,11 @@ running downward. It is Daniel Veljjanoski's variant (2026-12-01) of the 14-stat
 the 19-state Goldbach machine `goldbach_19` by Teruhashisama (google-deepmind/cryptids, pull request
 47). Twenty of the core's 21 cells are cells of that kernel, under the same state letters: the
 counting pass (`M G H I L F B`), the scan back of the end check (`A`), the eraser `N`, and
-`D : 1 → 0 L E`, `E : 1 → 1 L N`. The one new cell is `K : 1 → 1 R D`, which skips the kernel's
-states `J` and `C`. New in use: the test is entered at the right end of the block (state `D` on
-its last `1`), so the divisors run downward from `m - 1`, and there is a single exit, `K` reading
-`0`.
+`D : 1 → 0 L E`, `E : 1 → 1 L N`. The one new cell is `K : 1 → 1 R D`: the kernel goes from `K` to
+`D` through two more states (`J`, `C`), three cells to the right, and its next divisor is one
+larger; here `D` follows at once, one cell to the right, and the next divisor is one smaller. New
+in use: the test is entered at the right end of the block (state `D` on its last `1`), so the
+divisors run downward from `m - 1`, and there is a single exit, `K` reading `0`.
 
 This file is shared by every machine that contains the core: `Core M` lists the 21 cells of the
 core inside a machine `M` with any number of states, and all lemmas take such a `Core M`.

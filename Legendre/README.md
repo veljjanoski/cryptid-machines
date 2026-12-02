@@ -19,7 +19,7 @@ halts would settle it.
 
 ## Earlier machines
 
-- `legendre_21`, 21 states, by the same author, in
+- `legendre_21`, 21 states, by Daniel Veljjanoski, the author of this machine, in
   [google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) (`Cryptids/Legendre21.lean`,
   November 2026), with a Lean proof of the same two statements. The
   [bbchallenge wiki, Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids) lists it as the record.
@@ -42,8 +42,10 @@ This machine uses:
 
 `legendre_21` has the primality test of `goldbach_21` in 16 of its 21 states, and 5 states for the
 intervals. Here the test has 12 states. It is entered at the right end of the number, where the walker
-comes back, and its single exit already marks the next number. Outside the test there are 8 states: the 5
-of `legendre_21` and three new ones (`V`, `AP`, `S0`) that tell the two outcomes of the test apart.
+comes back, and its single exit already marks the next number. Outside the test there are 8 states: five
+in the roles of the five of `legendre_21` (`A1`, `WB`, `WC`, `Z1`, `X`) and three new ones: `V` tells the
+two outcomes of the test apart, `AP` runs right after a prime, and `S0` steps over the flag cell after a
+composite.
 
 ## The machine
 
@@ -88,9 +90,10 @@ Interval n is the numbers n², …, n² + 2n. At its start the flag is clear and
   cases. `V` reads the cell on the left: a blank means prime, a 1 means composite.
 - **Composite** (`A1`, `S0`, walker `WB WC Z1`): `A1` runs right over `M`, `S0` steps over the flag cell,
   `WB` runs to the hole and fills it, `WC` opens a hole one cell further left, `Z1` runs back, and `D` is on
-  the last 1 of `M` again. When the hole was at the left end of `W`: with the flag set, `WC` clears the
-  flag, and `W` is solid and one cell longer, the start of the next interval; with the flag clear, `WC`
-  reads the clear flag, `X` reads the separator, and the machine halts.
+  the last 1 of `M` again (with the flag clear, `Z1` stops on the flag cell and `D`, reading 0, steps over
+  the separator). When the hole was at the left end of `W`: with the flag set, `WC` clears the flag, and
+  `W` is solid again, now with 2n + 2 cells, the start of interval n + 1; with the flag clear, `WC` reads
+  the clear flag, `X` reads the separator, and the machine halts.
 - **Prime** (`AP`): `AP` runs right over `M` and the separator. With the flag set, the walker goes on as
   after a composite. With the flag clear (the first prime of the interval), `WB` sets the flag, and `WC` and
   `X` move the separator one cell left: `M` gives its last cell to `W`, so `M` is m again and the same prime
@@ -141,7 +144,8 @@ does not affect the proof.
 MIT ([LICENSE](../LICENSE)), except [../Core12/Machines.lean](../Core12/Machines.lean), which is copied from
 google-deepmind/cryptids and stays under Apache 2.0 (Google LLC; text in [LICENSE-APACHE](../LICENSE-APACHE)).
 Parts are adapted from Apache 2.0 sources of the same repository (Copyright 2026 Google LLC): in
-`Legendre20.lean` the interval sections and the final statements, from `Cryptids/Legendre21.lean` and
+`Legendre20.lean` the interval sections, the final statements and the statements of the five event lemmas,
+from `Cryptids/Legendre21.lean` and
 `Cryptids/Semantics/Legendre21.lean`, and `LegendreConjecture`, from `Cryptids/Propositions.lean`; in
 `Core12/Core.lean` the tape and step helpers, from `Cryptids/ErdosTernary15.lean`. These parts stay under
 Apache 2.0; the file headers list them and the changes.

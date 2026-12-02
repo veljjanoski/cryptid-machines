@@ -1,8 +1,8 @@
 # A 12-state primality test for 2-symbol Turing machines, proved in Lean
 
 This folder is not a machine. It holds a unary primality test that takes 12 states of a 2-symbol Turing
-machine, and a Lean 4 proof of what it does, stated for any machine that contains it. The machines of this
-repository that use it import it: now [../Legendre/](../Legendre/).
+machine, and a Lean 4 proof of what it does, stated for any machine that contains it.
+[../Legendre/](../Legendre/) uses it.
 
 ## What it does
 
@@ -47,8 +47,8 @@ reached from `c` by steps of `M`. `Core.test` also gives the divisor.
 | D | free | `0 L E` | next divisor; also the entry |
 | E | free | `1 L N` | step over the new marker |
 
-The test uses 21 cells. The three cells marked free are never read inside the test and belong to the
-machine around it.
+The test uses 21 cells. The three cells marked free are not used inside the test and belong to the
+machine around it: the test ends when `K` reads a 0, and `D` and `E` never read a 0 inside it.
 
 To use the core in a machine `M`, give a `Core M`: the twelve states and, for each of the 21 cells, the
 equation with the machine's table (by `rfl`). All lemmas then apply.
@@ -59,8 +59,10 @@ The core is a variant, by Daniel Veljjanoski, of the 14-state primality kernel o
 Teruhashisama
 ([google-deepmind/cryptids, pull request 47](https://github.com/google-deepmind/cryptids/pull/47); open
 when this was written). Twenty of the 21 cells are cells of that kernel, under the same state letters. The
-one new cell is `K` reading 1 = `1 R D`, which skips two states of the kernel. What changes in use: the test
-is entered at the right end of the block, the divisors run downward, and there is one exit. That kernel
+one new cell is `K` reading 1 = `1 R D`. The kernel goes from `K` to `D` through two more states, three
+cells to the right, and its next divisor is one larger; here `D` follows at once, one cell to the right,
+and the next divisor is one smaller. What changes in use: the test is entered at the right end of the
+block, the divisors run downward, and there is one exit. That kernel
 builds on the Goldbach machines before it: the anonymous 2016 machine, Andrew Yao and Yijun Leng's
 `goldbach_25` (2024), and `goldbach_21` of Maxence Faldor and Moritz Firsching (2026).
 

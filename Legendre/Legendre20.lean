@@ -21,7 +21,8 @@ import Core12.Core
 A 20-state machine for Legendre's conjecture. Main theorem: `halts_legendre20_iff_exists_gap`, the
 machine halts on the blank tape if and only if some `n ≥ 1` has no prime strictly between `n ^ 2`
 and `(n + 1) ^ 2`. The file starts with the machine and one step lemma per cell, both generated
-from the table file `leg20.txt` (SHA-256 `e765cd58e83863cc...`); then the start, the outer logic, the
+from the table file `leg20.txt` (SHA-256
+`e765cd58e83863cc07fce5d416ecb179b9d2dd34265fb242db016ba6bfc7b2b0`); then the start, the outer logic, the
 intervals and the main theorem. The primality test is proved in `Core12/Core.lean`.
 
 Credit: the counting pass and the trial division come from the primality kernel of the 19-state
@@ -726,8 +727,8 @@ theorem halts_legendre20_iff_exists_gap :
 ## Statement with Legendre's conjecture
 
 `LegendreConjecture` is copied word for word from google-deepmind/cryptids
-(`Cryptids/Propositions.lean`, `ConjectureMachines.LegendreConjecture`); this stand-alone build does not
-import that file. In the repository the definition below is dropped and the theorem refers to that one.
+(`Cryptids/Propositions.lean`, `ConjectureMachines.LegendreConjecture`); this repository does not import
+that file.
 -/
 
 /-- **Legendre's conjecture**: for every `n ≥ 1` there is a prime `p` with
@@ -755,7 +756,7 @@ theorem halts_legendre20_iff_not_legendre :
 state, `---` for the halting cell); `tableText_eq` compares it with the rows as `gen_header.py` read
 them from the file (comments and extra spaces dropped). This catches an error in turning the cells
 into Lean (state index, direction, symbol). That the file is the checked table is fixed outside Lean,
-by its SHA-256 (see the file header); the generator script pins it. -/
+by its SHA-256, given in the file header. -/
 
 /-- The state names of `leg20.txt`, in file order. -/
 def stateNames : List String := ["A", "D", "M", "G", "H", "I", "L", "F", "B", "K", "N", "E", "V", "AP", "A1", "S0", "WB", "WC", "Z1", "X"]
