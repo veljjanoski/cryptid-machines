@@ -1,6 +1,6 @@
 name = "CryptidMachines"
 version = "0.1.0"
-defaultTargets = ["Sierpinski"]
+defaultTargets = ["Sierpinski", "Core12", "Legendre"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,3 +12,9 @@ rev = "v4.35.0-rc4"
 
 [[lean_lib]]
 name = "Sierpinski"
+
+[[lean_lib]]
+name = "Core12"
+
+[[lean_lib]]
+name = "Legendre"

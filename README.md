@@ -8,9 +8,13 @@ settle an open problem.
 | Machine | States | The machine halts if and only if | Folder |
 |---|---:|---|---|
 | Sierpiński | 40 | every odd k < 78557 has some n ≥ 1 with k·2ⁿ + 1 prime | [Sierpinski/](Sierpinski/) |
+| Legendre | 20 | Legendre's conjecture is false: some n ≥ 1 has no prime between n² and (n + 1)² | [Legendre/](Legendre/) |
 
 Each folder has the machine's table, the Lean proof and a README with the statement, the earlier machines
 and the credits.
+
+[Core12/](Core12/) is not a machine: it holds a 12-state primality test and its Lean proof, shared by the
+machines that use it (now Legendre).
 
 Two earlier machines are in their own repositories:
 [riesel-machine](https://github.com/veljjanoski/riesel-machine) (45 states, the Riesel problem) and
