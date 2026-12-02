@@ -24,7 +24,8 @@ open, so deciding whether this one machine halts would settle it.
 - `oppermann_22`, 22 states, by Daniel Veljjanoski, the author of this machine, in
   [google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) (`Cryptids/Oppermann22.lean`,
   November 2026), with a Lean proof of the same two statements. The
-  [bbchallenge wiki, Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids) lists it as the record.
+  [bbchallenge wiki, Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids) listed it as the record
+  before this machine.
 - Joseph Jabbour and Ralph Razzouk, 28 states
   ([ralphrazzouk/busybeaver](https://github.com/ralphrazzouk/busybeaver/tree/master/problems/oppermann),
   September 2026), with a Lean proof.
