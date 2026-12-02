@@ -2,13 +2,17 @@
 Copyright (c) 2026 Daniel Veljjanoski. Released under the MIT license.
 Portions are adapted from google-deepmind/cryptids, Copyright (c) 2026 Google LLC, Apache 2.0 (text
 in the file LICENSE-APACHE; source files as on its main branch at commit b73a31a, 2026-12-01):
-* the sections "Intervals" and "Start and main theorem" and the two final statements, from
-  `Cryptids/Legendre21.lean` and `Cryptids/Semantics/Legendre21.lean` (the proof of `legendre_21`,
-  by the same author). Changes: written for this machine; runs are `Run` / `Run1` in place of
-  explicit step counts; Mathlib's `Nat.Prime` in place of `IsPrime`; an event `ev` has the head on
-  the block's last `1`, not left of the block; the start is `stage 0` itself, so the boot lemmas
-  are gone; the main theorem is stated in the `n ^ 2` form at once. The five event lemmas have
-  the statements of that proof's event lemmas; their proofs are new.
+* the section "Outer logic" with its part "Events", from the sections "Interval logic" and
+  "Events" of `Cryptids/Legendre21.lean` (the proof of `legendre_21`, by the same author): the
+  layout, the lemma names, the statements, restated for the states and the tape of this machine,
+  and parts of the docstrings. `AT` is that file's `walkerTape`; `walkW` its `walkB`; `ev` its
+  `evCfg` with the head on the block's last `1`, not left of the block. Runs are `Run` / `Run1`
+  in place of explicit step counts. The proofs of this section are new.
+* the sections "Intervals" and "Start and main theorem" and the two final statements, from the
+  sections of the same names of `Cryptids/Legendre21.lean` and from
+  `Cryptids/Semantics/Legendre21.lean`. Changes: written for this machine; `Run` / `Run1`;
+  Mathlib's `Nat.Prime` in place of `IsPrime`; the start is `stage 0` itself, so the boot lemmas
+  are gone; the main theorem is stated in the `n ^ 2` form at once; `ev_congr` is unchanged.
 * `LegendreConjecture`, word for word from `Cryptids/Propositions.lean`.
 The tape and step helpers are in `Core12/Core.lean` (adapted from the same repository, see there).
 The adapted portions stay under Apache 2.0.
@@ -27,7 +31,10 @@ intervals and the main theorem. The primality test is proved in `Core12/Core.lea
 
 Credit: the counting pass and the trial division come from the primality kernel of the 19-state
 Goldbach machine by Teruhashisama (google-deepmind/cryptids PR #47); the 12-state core is a variant of
-it; the interval logic is the one of `legendre_21`.
+it; the interval logic is the one of `legendre_21` by Daniel Veljjanoski (google-deepmind/cryptids,
+21 states). Earlier machines for the same conjecture, both with Lean proofs: the 26-state machine
+of Joseph Jabbour and Ralph Razzouk (`ralphrazzouk/busybeaver`, September 2026) and Charlie
+Reams's 44-state machine (`calr3/tinycryptids`, November 2026).
 -/
 
 namespace ConjectureMachines.Legendre20
@@ -185,8 +192,8 @@ theorem H_ones (k : ℕ) (L R : ListBlank (Fin 2)) :
 /-! ## Start: from the blank tape to the first test entry of the loop -/
 
 /-- From the blank tape the machine reaches, after 103 steps, the first test entry of the loop: state
-`D` on the last `1` of `M = 1111` (the number 4), then the separator `0`, a clear flag cell `0` and
-the walker area `1111`; everything else is blank. The left part is listed nearest first. -/
+`D` on the last `1` of the block `1111` (the number 4), then the separator `0`, a clear flag cell
+`0` and the walker area `1111`; everything else is blank. The left part is listed nearest first. -/
 theorem start_103 : nSteps legendre20 103 init =
     some ⟨qD, ⟨1, ListBlank.mk [1, 1, 1], ListBlank.mk [0, 0, 1, 1, 1, 1]⟩⟩ := by
   rfl
@@ -391,8 +398,9 @@ theorem prime_f0 (m h r : ℕ) :
 /-!
 ### Events
 
-`ev t f h r`: state `D` on the last `1` of a block of `t` ones (the number under test), blank left of
-the block; right of it the separator, the flag `f` and the walker area `AT h r`.
+`ev t f h r`, for `t ≥ 1`: state `D` on the last `1` of a block of `t` ones (the number under test),
+blank left of the block; right of it the separator, the flag `f` and the walker area `AT h r`. It is
+used for `t ≥ 2` only.
 -/
 
 def ev (t : ℕ) (f : Fin 2) (h r : ℕ) : Cfg 20 2 :=

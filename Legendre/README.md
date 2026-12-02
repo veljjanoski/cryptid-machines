@@ -43,7 +43,8 @@ This machine uses:
 `legendre_21` has the primality test of `goldbach_21` in 16 of its 21 states, and 5 states for the
 intervals. Here the test has 12 states. It is entered at the right end of the number, where the walker
 comes back, and its single exit already marks the next number. Outside the test there are 8 states: five
-in the roles of the five of `legendre_21` (`A1`, `WB`, `WC`, `Z1`, `X`) and three new ones: `V` tells the
+in the roles of the five of `legendre_21` (there `A1`, `B`, `C`, `Z1`, `X`; here `A1`, `WB`, `WC`, `Z1`,
+`X`) and three new ones: `V` tells the
 two outcomes of the test apart, `AP` runs right after a prime, and `S0` steps over the flag cell after a
 composite.
 
@@ -112,7 +113,7 @@ primes 2 and 3.
 
 - [../Core12/Core.lean](../Core12/Core.lean) (about 700 lines): the primality test, proved once for every
   machine that contains its 21 cells (`Core.test_prime`, `Core.test_composite`).
-- [Legendre20.lean](Legendre20.lean) (about 890 lines):
+- [Legendre20.lean](Legendre20.lean) (about 900 lines):
   - the machine and one step lemma per cell, generated from the table file (the generator script is not in
     this repository); `core : Core legendre20`, each cell by `rfl`;
   - `start_103`, `start_ev`: the blank tape reaches the test of 4, by computation;
@@ -120,7 +121,11 @@ primes 2 and 3.
   - `ev_comp_f0_succ`, `ev_comp_f0_zero`, `ev_f1_succ`, `ev_f1_zero`, `ev_prime_f0`: from one test to the
     next, or to the halt;
   - `walk0`, `walk1`, `cycle_adv`, `cycle_halt`: one interval; `halts_iff_no_prime` and the two final
-    theorems. This part is adapted from the proof of `legendre_21` (the file header lists the changes).
+    theorems.
+
+  The outer logic, the events and the interval part are adapted from the proof of `legendre_21`: for the
+  outer logic and the events the layout, the lemma names, the statements and parts of the docstrings are
+  taken over and the proofs are new; the interval part is a port. The file header lists the changes.
 
 There is no `sorry`. The two final theorems use only Lean's standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`); `start_103` uses none; `tableText_eq` uses only `propext`. The end of the file checks these
@@ -144,8 +149,10 @@ does not affect the proof.
 MIT ([LICENSE](../LICENSE)), except [../Core12/Machines.lean](../Core12/Machines.lean), which is copied from
 google-deepmind/cryptids and stays under Apache 2.0 (Google LLC; text in [LICENSE-APACHE](../LICENSE-APACHE)).
 Parts are adapted from Apache 2.0 sources of the same repository (Copyright 2026 Google LLC): in
-`Legendre20.lean` the interval sections, the final statements and the statements of the five event lemmas,
-from `Cryptids/Legendre21.lean` and
+`Legendre20.lean` the outer logic and the events (layout, lemma names, statements and parts of the
+docstrings; their proofs are new), the sections "Intervals" and "Start and main theorem" and the final
+statements, from
+`Cryptids/Legendre21.lean` and
 `Cryptids/Semantics/Legendre21.lean`, and `LegendreConjecture`, from `Cryptids/Propositions.lean`; in
 `Core12/Core.lean` the tape and step helpers, from `Cryptids/ErdosTernary15.lean`. These parts stay under
 Apache 2.0; the file headers list them and the changes.
