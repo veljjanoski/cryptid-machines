@@ -2,7 +2,7 @@
 
 This folder is not a machine. It holds a unary primality test that takes 12 states of a 2-symbol Turing
 machine, and a Lean 4 proof of what it does, stated for any machine that contains it.
-[../Legendre/](../Legendre/) uses it.
+[../Legendre/](../Legendre/) and [../Oppermann/](../Oppermann/) use it.
 
 ## What it does
 

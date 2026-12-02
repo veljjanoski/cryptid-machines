@@ -1,0 +1,29 @@
+# Oppermann 21: 21 states, 2 symbols, start state K (first row), blank tape.
+# The machine halts if and only if Oppermann's conjecture is false (Lean proof: Oppermann21.lean).
+# Core (12 states: M G H I L F B A K N D E): Daniel Veljjanoski's decreasing-divisor variant of the
+# primality kernel of the 19-state Goldbach machine by Teruhashisama (google-deepmind/cryptids, pull
+# request 47).
+# Outer states: V (prime or composite?), AP / A1 (walk right after a prime / a composite), S0 (step over
+# the flag), WB WC WC2 Z1 (walker of oppermann_22: the hole moves two cells), X (flag set detour; halt).
+# One halting cell: (X, 0).  No unused cell.   Format: NAME: on-0, on-1  (w d NEXT)
+K: 1 L V, 1 R D
+D: 0 L D, 0 L E
+M: 0 R G, 1 L B
+G: 1 R G, 0 R H
+H: 1 R I, 1 R H
+I: 0 L A, 0 L L
+L: 1 L F, 1 L L
+F: 1 R M, 0 L F
+B: 0 R M, 0 L B
+A: 1 L K, 1 L A
+N: 0 L B, 0 L N
+E: 1 L K, 1 L N
+V: 0 R AP, 1 R A1
+AP: 0 R WB, 1 R AP
+A1: 0 R S0, 1 R A1
+S0: 0 R WB, 1 R WB
+WB: 1 L WC, 1 R WB
+WC: 0 L X, 1 L WC2
+WC2: 0 R WC2, 0 L Z1
+Z1: 0 L D, 1 L Z1
+X: ---, 1 R AP
