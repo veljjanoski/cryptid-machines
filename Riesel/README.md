@@ -1,13 +1,16 @@
-# A 37-state Turing machine for the Riesel problem (tested, not proved)
+# A 37-state Turing machine for the Riesel problem, proved in Lean
 
-This folder has a 37-state, 2-symbol Turing machine built to halt on the blank tape if and only if every
-odd k < 509203 has some n ≥ 1 with k·2ⁿ − 1 prime.
+This folder has a Lean 4 proof that a 37-state, 2-symbol Turing machine halts on the blank tape if and
+only if every odd k < 509203 has some n ≥ 1 with k·2ⁿ − 1 prime:
 
-**There is no Lean proof yet.** The machine is tested by simulation ([check.py](check.py), see "Tests"
-below). Until a proof is written, the statement above is a claim.
+```lean
+theorem halts_riesel37_iff : ConjectureMachines.Halts riesel37 ↔
+    ∀ k, Odd k → k < 509203 → ∃ n, 1 ≤ n ∧ Nat.Prime (k * 2 ^ n - 1)
+```
 
-509203 is a Riesel number (k·2ⁿ − 1 is composite for every n ≥ 1). So, if the claim holds, deciding
-whether this machine halts would settle whether 509203 is the smallest Riesel number.
+The full name is `ConjectureMachines.Riesel37.halts_riesel37_iff`. 509203 is a Riesel number
+(k·2ⁿ − 1 is composite for every n ≥ 1), so deciding whether this one machine halts would settle whether
+509203 is the smallest Riesel number.
 
 ## What the machine tests itself
 
@@ -21,11 +24,13 @@ They have these primes:
 | 509199 | 509199·2⁵ − 1 = 16294367 |
 | 509201 | 509201·2² − 1 = 2036803 |
 
-So, by design (tested, not proved), the machine halts if and only if every odd k from 3 to 509197 has
-such a prime. With the three primes above, that is the statement for every odd k < 509203.
+So the machine halts if and only if every odd k from 3 to 509197 has such a prime. The Lean proof checks
+the three primes above (`good_1`, `good_509199`, `good_509201`), and that gives the statement for every
+odd k < 509203.
 
 [riesel38.txt](riesel38.txt) is a 38-state variant that tests every odd k from 3 to 509201 itself. It
-leaves only k = 1 to the table above.
+leaves only k = 1 to the table above. The variant has no Lean proof; it is tested by simulation (see
+"Tests").
 
 ## Earlier machines
 
@@ -55,7 +60,21 @@ cell at a time. The start-up part was found by a computer search.
 
 The table is in [riesel37.txt](riesel37.txt), one state per line: the state name, then the cell for reading
 0, then the cell for reading 1 (`1 R f0_1` = write 1, move right, go to state `f0_1`; `---` = undefined, the
-machine halts). `f0_0`, the first line, is the start state. One cell is undefined: `Dm` reading 0.
+machine halts). `f0_0`, the first line, is the start state. One cell is undefined: `Dm` reading 0. The
+Lean file holds a copy of these rows (comment lines dropped, spacing normalised), and `tableText_eq` checks
+that the machine `riesel37` prints back as that copy; Lean does not read the table file itself.
+
+## What the statement means
+
+`Halts`, `Machine`, `step`, `init` and `Machine.ofRows` are copied from
+[google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) (`Cryptids/Machines.lean` at commit
+`a63a9e0`), so `Halts` means the same as in the statements there: the machine, started in state 0 on the
+all-zero tape, reaches an undefined transition. The copy, [Machines.lean](Machines.lean), keeps lines
+55–272 and 317–770 of the original unchanged. It leaves out the table loader, the list of other machines,
+the `module` / `public` markers and three imports that only those parts need.
+
+`Odd` and `Nat.Prime` are Mathlib's. `k * 2 ^ n - 1` is a subtraction of natural numbers; k·2ⁿ is at least
+2 here, so it is the usual one.
 
 ## How the machine works
 
@@ -83,12 +102,40 @@ of k ones, one zero and a block `B` of k·2ⁿ ones. The machine is in state `Q`
 - **k = 1**: the first block has two cells, and the test is not made for a block that short. The machine
   takes the prime path there (`gC` reading 0), so it goes on to k = 3 without a verdict on k = 1.
 
+So the machine halts exactly when every odd k from 3 to 509197 has found a prime.
+
 The 38-state variant has the same parts, except the start-up. That has 9 states (`seed1`, `seed2`, `f3_0`
 to `f3_5`, `seed22`; `seed2` takes the role of `seed21`), and its first step is `Dm` reading 0, so `Dm` is
 the start state. The counter starts at 254600, the first test begins after 184 steps, and the machine halts
 at `seed1` reading 1.
 
+## The proof
+
+Everything is in [Riesel37.lean](Riesel37.lean) (about 1410 lines). It follows the proof of the Sierpiński
+machine in this repository ([Sierpinski/](../Sierpinski/)), which uses the same primality test:
+
+- the machine and one step lemma per cell, generated from the table file (the generator script is not in
+  this repository);
+- `seed`: the blank tape reaches the first test entry (k = 1, n = 1, counter 254598), by computation;
+- the primality test (`stage3_loop`, `kernel_loop` and the lemmas before them): adapted from the kernel part
+  of `Cryptids/Goldbach19.lean` in google-deepmind/cryptids pull request 47 by Teruhashisama, by way of
+  `Sierpinski40.lean`; the entry and the two exits are restated (the file header lists the changes);
+- `test_spec`: what the test does on the tape of this machine;
+- `copy_loop`, `double_loop`, `new_block`: the copy of `K` and the doubling in place; `prime_path`: wipe and
+  `K` += 2;
+- `ctr_dec`, `next_k`, `halt_k`: the counter;
+- `round_comp`, `round_prime`, `round_halt`: one test and what follows it; `pass_k1`: the first round,
+  k = 1;
+- `good_1`, `good_509199`, `good_509201`: the three primes;
+- `reach`, `halts_iff_of_test`, `halts_riesel37_iff`: the main theorem.
+
+There is no `sorry`. `halts_riesel37_iff` uses only Lean's standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`); `tableText_eq` uses only `propext`. The end of the file checks these lists with
+`#guard_msgs`, so the build fails if they change.
+
 ## Tests
+
+These simulation tests were written before the proof. For the 38-state variant they are the only check.
 
 ```
 python check.py riesel37.txt 254598
@@ -119,13 +166,33 @@ Two more tests were run with tools that are not in this repository:
   to the same tape (for example, `gK` reading 0 may move left instead of right: the head is inside the
   block either way). The same holds for the 38-state table (2925 tables, three pass).
 
-Not tested: rounds with large k or large n. The single rounds stop at k = 25 and n = 4. From the blank
-tape, `check.py` reaches k = 33 and the longer run k = 43. The counter is stepped through every value only
-with k = 3. One round near k = 500000 is far too long to simulate. For all of that the claim rests on the
-design: every round runs the same states. A Lean proof would close this gap.
+Not tested by simulation: rounds with large k or large n. The single rounds stop at k = 25 and n = 4. From
+the blank tape, `check.py` reaches k = 33 and the longer run k = 43. The counter is stepped through every
+value only with k = 3. One round near k = 500000 is far too long to simulate. For the 37-state machine the
+Lean proof covers all of this. For the 38-state variant the claim rests on the design: every round runs
+the same states.
+
+## Building
+
+Install [elan](https://github.com/leanprover/elan), then, in the root folder of the repository:
+
+```
+lake exe cache get
+lake build
+```
+
+This uses Lean `v4.35.0-rc4` and Mathlib `1f414401` (pinned in `lake-manifest.json`). With the Mathlib cache
+in place, the build takes a few minutes. Lake warns that `Machines.lean` and `Riesel37.lean` do not use
+Lean's module system; this does not affect the proof.
 
 ## Licence
 
-MIT ([LICENSE](../LICENSE)).
+MIT ([LICENSE](../LICENSE)), except [Machines.lean](Machines.lean), which is copied from
+google-deepmind/cryptids and stays under Apache 2.0 (Google LLC; text in [LICENSE-APACHE](../LICENSE-APACHE)).
+Parts of `Riesel37.lean` are adapted from Apache 2.0 sources (Copyright 2026 Google LLC): the tape and
+step helpers from `Cryptids/ErdosTernary15.lean` of the same repository, and the primality test lemmas.
+These lemmas come from `Cryptids/Goldbach19.lean` of its pull request 47 (author Teruhashisama), by way of
+`Sierpinski/Sierpinski40.lean`. The adapted parts stay under Apache 2.0; the file header lists them and
+the changes.
 
 Claude (Anthropic) was used as assistant.
