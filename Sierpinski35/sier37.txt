@@ -1,0 +1,39 @@
+; 37-state, 2-symbol Turing machine for the Sierpinski problem below 78557 (variant of sier35.txt). Start state: f0_0.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state); --- = undefined.
+f0_0   1 L f0_1     | 0 L f0_3
+f0_1   0 R f0_2     | 0 L f0_2
+f0_2   1 L f0_0     | 1 R f0_0
+f0_3   1 L f0_2     | 1 R f0_4
+f0_4   0 R f0_3     | 1 R f0_5
+f0_5   1 R seed20   | 1 R f0_2
+seed20 1 R seed21   | 1 R seed22
+seed21 1 R seed22   | 1 L gN
+seed22 0 R Q        | 1 R gD
+seed24 1 R L2       | 0 R seed20
+H      0 R E        | 0 R R1
+R1     0 R R2       | 1 R R1
+R2     1 L L1       | 1 R R2
+L1     0 L L2       | 1 L L1
+L2     1 R H        | 1 L L2
+E      0 L W3       | 1 R E
+Q      0 R seed24   | 0 R Rq
+Rq     1 L Lq       | 1 R Rq
+Lq     1 L Q        | 1 L Lq
+W1     1 L W3       | 0 L W1
+W3     1 L X        | 0 L Q
+X      0 L D0       | 1 L X
+D0     1 L D1       | 0 R ret
+D1     1 L Dm       | 0 R ret
+ret    0 R H        | 1 R ret
+gM     0 R gG       | 1 L gB
+gG     1 R gG       | 0 R gH
+gH     1 R gI       | 1 R gH
+gI     0 L gA       | 0 L gL
+gL     1 L gF       | 1 L gL
+gF     1 R gM       | 0 L gF
+gB     0 R gM       | 0 L gB
+gA     1 L gK       | 1 L gA
+gK     1 R E        | 1 R seed20
+gD     0 L W1       | 0 L seed21
+gN     0 L gB       | 0 L gN
+Dm     ---          | 1 L D0
