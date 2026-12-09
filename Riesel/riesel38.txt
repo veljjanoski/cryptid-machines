@@ -1,0 +1,40 @@
+; 38-state, 2-symbol Turing machine for the Riesel problem below 509203 (variant of riesel37.txt). Start state: Dm.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state); --- = undefined.
+Dm     1 R seed1    | 1 L D0
+seed1  1 R seed2    | ---
+seed2  1 R f3_0     | 1 R gC
+f3_0   1 R f3_1     | 0 R f3_0
+f3_1   0 R f3_2     | 0 R f3_5
+f3_2   1 L f3_3     | 0 R f3_4
+f3_3   0 L f3_4     | 1 R f3_0
+f3_4   1 R f3_2     | 0 L f3_3
+f3_5   1 R seed22   | 1 L f3_4
+seed22 0 R L2       | 1 L gN
+H      0 R E        | 0 R R1
+R1     0 R R2       | 1 R R1
+R2     1 L L1       | 1 R R2
+L1     0 L L2       | 1 L L1
+L2     1 R H        | 1 L L2
+E      0 L Q        | 1 R E
+Q      0 R W3       | 0 R Rq
+Rq     1 L Lq       | 1 R Rq
+Lq     1 L Q        | 1 L Lq
+W1     1 L W3       | 0 L W1
+W3     1 L X        | 0 R seed2
+X      0 L D1       | 1 L X
+D0     1 L D1       | 0 R ret
+D1     1 L D2       | 0 R ret
+D2     1 L Dm       | 0 R ret
+ret    0 R H        | 1 R ret
+gM     0 R gG       | 1 L gB
+gG     1 R gG       | 0 R gH
+gH     1 R gI       | 1 R gH
+gI     0 L gA       | 0 L gL
+gL     1 L gF       | 1 L gL
+gF     1 R gM       | 0 L gF
+gB     0 R gM       | 0 L gB
+gA     1 L gK       | 1 L gA
+gK     1 R E        | 1 R seed2
+gD     0 L W1       | 0 L seed22
+gN     0 L gB       | 0 L gN
+gC     0 L W1       | 1 R gD

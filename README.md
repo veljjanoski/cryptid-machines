@@ -1,7 +1,8 @@
 # Cryptid machines
 
 Small Turing machines that halt on the blank tape if and only if a number-theoretic statement holds, each
-with a Lean 4 proof of that equivalence. Such machines are called cryptids on the
+with a Lean 4 proof of that equivalence (one exception: the Riesel machine has no proof yet and is
+tested by simulation). Such machines are called cryptids on the
 [bbchallenge wiki](https://wiki.bbchallenge.org/wiki/Cryptids): deciding whether one of them halts would
 settle an open problem.
 
@@ -10,14 +11,15 @@ settle an open problem.
 | Sierpiński | 40 | every odd k < 78557 has some n ≥ 1 with k·2ⁿ + 1 prime | [Sierpinski/](Sierpinski/) |
 | Legendre | 20 | Legendre's conjecture is false: some n ≥ 1 has no prime between n² and (n + 1)² | [Legendre/](Legendre/) |
 | Oppermann | 21 | Oppermann's conjecture is false: some n ≥ 2 has no prime between n² − n and n², or none between n² and n² + n | [Oppermann/](Oppermann/) |
+| Riesel | 37 | every odd k < 509203 has some n ≥ 1 with k·2ⁿ − 1 prime (claimed; tested by simulation, no proof yet) | [Riesel/](Riesel/) |
 
-Each folder has the machine's table, the Lean proof and a README with the statement, the earlier machines
-and the credits.
+Each folder has the machine's table, the Lean proof (Riesel: a test script) and a README with the
+statement, the earlier machines and the credits.
 
 [Core12/](Core12/) is not a machine: it holds a 12-state primality test and its Lean proof, shared by the
 machines that use it (Legendre and Oppermann).
 
-Two earlier machines are in their own repositories:
+Two earlier machines, both with Lean proofs, are in their own repositories:
 [riesel-machine](https://github.com/veljjanoski/riesel-machine) (45 states, the Riesel problem) and
 [odd-perfect-machine](https://github.com/veljjanoski/odd-perfect-machine) (24 states, odd perfect numbers).
 
@@ -31,7 +33,7 @@ lake build
 ```
 
 This uses Lean `v4.35.0-rc4` and Mathlib `1f414401` (pinned in `lake-manifest.json`). With the Mathlib cache
-in place, the build takes a few minutes.
+in place, the build takes a few minutes. The Riesel folder has no Lean files and is not part of the build.
 
 ## Licence
 
