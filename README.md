@@ -1,8 +1,8 @@
 # Cryptid machines
 
 Small Turing machines that halt on the blank tape if and only if a number-theoretic statement holds, each
-with a Lean 4 proof of that equivalence (one exception: the 35-state Sierpiński machine has no proof yet
-and is tested by simulation). Such machines are called cryptids on the
+with a Lean 4 proof of that equivalence (two exceptions: the 35-state Sierpiński machine and the 21-state
+Brocard machine have no proof yet and are tested by simulation). Such machines are called cryptids on the
 [bbchallenge wiki](https://wiki.bbchallenge.org/wiki/Cryptids): deciding whether one of them halts would
 settle an open problem.
 
@@ -13,9 +13,10 @@ settle an open problem.
 | Legendre | 20 | Legendre's conjecture is false: some n ≥ 1 has no prime between n² and (n + 1)² | [Legendre/](Legendre/) |
 | Oppermann | 21 | Oppermann's conjecture is false: some n ≥ 2 has no prime between n² − n and n², or none between n² and n² + n | [Oppermann/](Oppermann/) |
 | Riesel | 37 | every odd k < 509203 has some n ≥ 1 with k·2ⁿ − 1 prime | [Riesel/](Riesel/) |
+| Brocard | 21 | n! + 1 is a square for some n > 7 (claimed; tested by simulation, no proof yet) | [Brocard21/](Brocard21/) |
 
-Each folder has the machine's table, the Lean proof (Sierpinski35: a test script) and a README with the
-statement, the earlier machines and the credits.
+Each folder has the machine's table, the Lean proof (Sierpinski35 and Brocard21: a test script) and a
+README with the statement, the earlier machines and the credits.
 
 [Core12/](Core12/) is not a machine: it holds a 12-state primality test and its Lean proof, shared by the
 machines that use it (Legendre and Oppermann).
@@ -34,8 +35,8 @@ lake build
 ```
 
 This uses Lean `v4.35.0-rc4` and Mathlib `1f414401` (pinned in `lake-manifest.json`). With the Mathlib cache
-in place, the build takes a few minutes. The Sierpinski35 folder has no Lean files and is not part of the
-build.
+in place, the build takes a few minutes. The Sierpinski35 and Brocard21 folders have no Lean files and are
+not part of the build.
 
 ## Licence
 

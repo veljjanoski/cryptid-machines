@@ -1,0 +1,23 @@
+; 21-state, 2-symbol Turing machine for Brocard's problem (n! + 1 = m^2 with n > 7). Start state: Ec.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state); --- = undefined.
+Ec   1 L Z     | 1 R Ed
+E3   ---       | 1 L E4
+E5   0 R Z     | 0 L Bp
+Bp   0 L L2    | 0 R T
+T    0 R Cs    | 1 R T
+Cs   1 R Q     | 1 R Cs
+Q    0 R P1    | 0 R P1
+P1   0 R P2    | 1 R P1
+P2   1 R LA    | 1 R P2
+LA   0 L R1    | 1 L E5
+R1   0 L R2    | 1 L R1
+R2   0 L R3    | 1 L R2
+R3   0 L A     | 1 L R3
+A    1 L Bp    | 1 L A
+L2   1 R L3    | 1 L L2
+L3   0 R Ea    | 0 R P1
+Ea   1 R Ed    | 1 R Eb
+Eb   0 R L3    | 1 R Ec
+Ed   0 R E3    | 1 R Ea
+E4   0 L E5    | 1 R E4
+Z    1 R R2    | 1 L E3
