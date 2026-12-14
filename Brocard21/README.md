@@ -1,13 +1,15 @@
-# A 21-state Turing machine for Brocard's problem (tested, not proved)
+# A 21-state Turing machine for Brocard's problem
 
-This folder has a 21-state, 2-symbol Turing machine built to halt on the blank tape if and only if there
-are natural numbers n > 7 and m with n! + 1 = m².
+This folder has a 21-state, 2-symbol Turing machine that halts on the blank tape if and only if there are
+natural numbers n > 7 and m with n! + 1 = m².
 
-**There is no Lean proof yet.** The machine is tested by simulation ([check.py](check.py), see "Tests"
-below). Until a proof is written, the statement above is a claim.
+**The statement is proved in Lean.** The proof is not in this folder: it is in
+[pull request 110](https://github.com/google-deepmind/cryptids/pull/110) to google-deepmind/cryptids, where
+the machine is called `brocard_21` (see "Lean proof" below). This folder has the machine and the simulation
+tests ([check.py](check.py)), which were written before the proof.
 
 Brocard's problem asks whether n! + 1 is a square for any n other than 4, 5 and 7 (Brocard 1876,
-Ramanujan 1913). So, if the claim holds, deciding whether this machine halts would settle Brocard's problem.
+Ramanujan 1913). So deciding whether this machine halts would settle Brocard's problem.
 
 ## Earlier machines
 
@@ -106,6 +108,28 @@ multiples of 4. The round that starts there halts exactly when (N + 1)!/8 is tri
 (N + 1)! + 1 is a square. So the machine tests n = 9, 10, 11, … in turn. 8! + 1 = 40321 is not a square
 (200² = 40000, 201² = 40401), which gives the statement for n > 7.
 
+## Lean proof
+
+The proof is in [pull request 110](https://github.com/google-deepmind/cryptids/pull/110) to
+google-deepmind/cryptids (open when this was written), in the files
+[Cryptids/Brocard21.lean](https://github.com/veljjanoski/cryptids/blob/brocard21/Cryptids/Brocard21.lean) and
+[Cryptids/Semantics/Brocard21.lean](https://github.com/veljjanoski/cryptids/blob/brocard21/Cryptids/Semantics/Brocard21.lean).
+Its table `artifacts/brocard_21/machine.txt` is the table of this folder with numbers for the state names,
+in the same order. The main theorems, with `candidate` = this machine and `reference` = `brocard_22`:
+
+```lean
+theorem Brocard21.candidate_equivalent : Halts candidate ↔ Halts reference
+
+theorem Brocard21.Semantics.halts_candidate_iff_exists_square :
+    Halts candidate ↔ ∃ n : ℕ, 7 < n ∧ IsSquare (n.factorial + 1)
+```
+
+Both use only the axioms `propext` and `Quot.sound`. The proof shows that the blank tape reaches the tape
+that `brocard_22` has at the end of its round 7, and that the machine halts exactly when n!/8 is triangular
+for some n ≥ 8. `brocard_22` halts in the same case, and the statement about squares follows from its
+theorem. The proof was built with that repository's library (Lean `v4.35.0-rc4`) and checked with its
+comparator and its verifier.
+
 ## Tests
 
 ```
@@ -138,9 +162,8 @@ Two more tests were run with tools that are not in this repository:
 - 300 single rounds with random N ≤ 60 and random T and C (multiples of 4 up to 480) and random counters:
   all as the rule says, 85 of them halts.
 
-Not tested: rounds after the last one simulated. For those the claim rests on the design: every round runs
-the same states. The single rounds are small (T and C up to 480), and only the rounds from the blank tape
-have the real sizes. A Lean proof would close this gap.
+Not tested: rounds after the last one simulated. The single rounds are small (T and C up to 480), and only
+the rounds from the blank tape have the real sizes. The Lean proof covers every round.
 
 ## Licence
 
