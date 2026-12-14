@@ -41,9 +41,9 @@ The state names are those of the `brocard_23` README; `LA` is our name for the l
 
 The method is that of the earlier machines. From `brocard_27`: n! + 1 is a square exactly when n!/8 is a
 triangular number (for n ≥ 4), a unary block is multiplied by the next factor in each round, and a count
-modulo 4 keeps the early rounds away from the test. From `brocard_23`: a two-block counter that is pushed
-once per copied cell shows whether the block is triangular. From `brocard_22`: the look-ahead state that
-lets two walks share their states.
+modulo 4 separates n = 4, 5, 7 from n ≥ 8. From `brocard_23`: a two-block counter that is pushed once per
+copied cell shows whether the block is triangular, and the count modulo 4 is made on the template before
+the test. From `brocard_22`: the look-ahead state that lets two walks share their states.
 
 New in this machine:
 
@@ -54,7 +54,7 @@ New in this machine:
   both multiples of 4.
 - A new start-up: the start state is `Ec`, with one new state `Z` and the cells for reading 0 of `E5`, `Eb`
   and `Ec`. These cells, and `E4` reading 1, are not read in a round whose two blocks are multiples of 4
-  (`check.py` lists the cells that its single rounds read).
+  (`check.py` lists the cells that its single rounds never read).
 
 The five changed cells and the state `Z` were found by a computer search over all ways to fill them. The
 search code is not in this repository.
