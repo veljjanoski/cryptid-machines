@@ -14,6 +14,7 @@ settle an open problem.
 | Riesel | 37 | every odd k < 509203 has some n ≥ 1 with k·2ⁿ − 1 prime | [Riesel/](Riesel/) |
 | Brocard | 21 | n! + 1 is a square for some n > 7 | [Brocard21/](Brocard21/) |
 | Wieferich | 43 | some Wieferich prime other than 1093 and 3511 exists | [Wieferich/](Wieferich/) |
+| x³ + y³ + z³ = 114 | 512 | the equation has an integer solution | [Cubes114/](Cubes114/) |
 | Landau (beeping) | 20 | never halts; it beeps finitely often (quasihalts) if and only if there are only finitely many primes n² + 1 | [Landau4/](Landau4/) |
 
 The Landau machine is a beeping Turing machine: it does not halt, and the statement is about how often it
