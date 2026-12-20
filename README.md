@@ -14,6 +14,7 @@ settle an open problem.
 | Oppermann | 21 | Oppermann's conjecture is false: some n ≥ 2 has no prime between n² − n and n², or none between n² and n² + n | [Oppermann/](Oppermann/) |
 | Riesel | 37 | every odd k < 509203 has some n ≥ 1 with k·2ⁿ − 1 prime | [Riesel/](Riesel/) |
 | Brocard | 21 | n! + 1 is a square for some n > 7 | [Brocard21/](Brocard21/) |
+| Wieferich | 43 | some Wieferich prime other than 1093 and 3511 exists | [Wieferich/](Wieferich/) |
 
 Each folder has the machine's table, the Lean proof (Sierpinski35: a test script; Brocard21: a test script
 and a link to the proof, which is in a pull request to google-deepmind/cryptids) and a README with the

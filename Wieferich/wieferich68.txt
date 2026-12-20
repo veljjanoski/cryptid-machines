@@ -1,0 +1,71 @@
+; 68-state, 2-symbol Turing machine, the readable form of the 43-state machine in wieferich43.txt. Start state: Sd1.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state). HALT and - are undefined cells; HALT (DH4 reading 0) is the only one the machine reads.
+; The Lean proof is about this table; wieferich43.txt follows from it by merging states (the state map fmap in Table.lean).
+Sd1 | 1 R Sd2 | -
+Sd2 | 1 R Sd3 | -
+Sd3 | 0 R Sd4 | -
+Sd4 | 0 R Sd5 | -
+Sd5 | 0 R Sd6 | -
+Sd6 | 1 R Sd7 | -
+Sd7 | 0 R Sd8 | -
+Sd8 | 1 R Sd9 | -
+Sd9 | 0 R Sd10 | -
+Sd10 | 0 R Sd11 | -
+Sd11 | 1 R Sd12 | -
+Sd12 | 0 R Sd13 | -
+Sd13 | 1 R Sd14 | -
+Sd14 | 0 R Sd15 | -
+Sd15 | 0 R Sd16 | -
+Sd16 | 0 R Sd17 | -
+Sd17 | 1 R Sd18 | -
+Sd18 | 1 R Sd19 | -
+Sd19 | 1 L TL0 | -
+K0  | -         | 1 L K1
+K1  | 1 L K0    | 0 L K2
+K2  | 1 L G1    | 1 R Q
+Q   | 0 R Qz    | 1 R Q
+Qz  | 0 R Qy    | 1 R Q
+Qy  | 0 R A1    | -
+A1  | 1 R A2    | 1 R A1
+A2  | -         | 1 R A3
+A3  | 0 L W0    | 1 L A4
+A4  | -         | 0 L Z0
+W0  | 0 R W1    | 1 L W0
+W1  | -         | 1 R W2
+W2  | -         | 0 R X0
+X0  | 0 R X1    | 1 R X0           # carry: run right to the gap
+X1  | 0 R X2    | -
+X2  | 0 L Z0    | 1 R A1           # next cell: 1 = another block (D), 0 = none: back
+Z0  | 0 L Z1    | 1 L Z0
+Z1  | 0 L Z2    | 1 L Z0
+Z2  | 0 L K0    | 1 L Z0
+G1  | 1 L G2    | -
+G2  | 1 R G3    | -
+G3  | 1 R G4    | 1 R G3
+G4  | 0 L G5    | 1 R G4
+G5  | -         | 0 R G6
+G6  | 0 R G6b   | -
+G6b | 0 R G7    | -
+G7  | 1 R G8    | -
+G8  | -         | 0 R G9
+G9  | 1 R H0    | 1 R G10
+G10 | 1 R N0    | 1 R G10
+H0  | 0 R H1    | 1 R H0
+H1  | 0 R DH0   | -
+N0  | 0 R N1    | 1 R N0
+N1  | 0 R DN0   | -
+DN0 | -         | 1 R DN1
+DN1 | 0 R DN2   | 0 R DN3
+DN3 | 1 R DN2   | 1 R DN3
+DN2 | 1 R DN4   | 1 R DN2
+DN4 | 0 R DN4b  | -
+DN4b| 0 R DN5   | -
+DN5 | 0 L Z0    | 0 R DN6
+DN6 | 1 L TL0   | 1 R DN6
+TL0 | 0 L Z0    | 1 L TL0
+DH0 | -         | 1 R DH1
+DH1 | 0 R DH2   | 0 R DN3
+DH2 | 1 R DH3   | 1 R DH2
+DH3 | 0 R DH3b  | -
+DH3b| 0 R DH4   | -
+DH4 | HALT      | 0 L Z0

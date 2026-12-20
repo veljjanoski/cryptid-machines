@@ -1,0 +1,46 @@
+; 43-state, 2-symbol Turing machine that halts on the blank tape if and only if a Wieferich prime other than 1093 and 3511 exists. Start state: Sd1.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state). HALT and - are undefined cells (the machine halts if it reads one);
+; HALT (DH4 reading 0) is the only one the machine reads, the cells marked - are never read. A name a=b=c means that the states a, b, c of wieferich68.txt are merged into one state.
+Sd1 | 1 R G9=Sd2 | -
+K0=G2 | 1 R G3 | 1 L K1=G1
+K1=G1 | 1 L K0=G2 | 0 L K2
+K2 | 1 L K1=G1 | 1 R Q=N0=Sd14
+Q=N0=Sd14 | 0 R Qz=N1=Sd15 | 1 R Q=N0=Sd14
+Qz=N1=Sd15 | 0 R Qy=DN0=Sd16 | 1 R Q=N0=Sd14
+Qy=DN0=Sd16 | 0 R A1=Sd17 | 1 R DN1
+A1=Sd17 | 1 R A2=Sd18 | 1 R A1=Sd17
+A2=Sd18 | 1 R DN6=Sd19 | 1 R A3
+A3 | 0 L W0=DN4 | 1 L A4=G6=Sd9
+A4=G6=Sd9 | 0 R G6b=Sd10 | 0 L Z0
+W0=DN4 | 0 R W1=DN4b | 1 L W0=DN4
+W1=DN4b | 0 R DN5 | 1 R W2=H1=Sd4
+W2=H1=Sd4 | 0 R DH0=Sd5 | 0 R X0
+X0 | 0 R X1=G5 | 1 R X0
+X1=G5 | 0 R X2 | 0 R A4=G6=Sd9
+X2 | 0 L Z0 | 1 R A1=Sd17
+Z0 | 0 L Z1 | 1 L Z0
+Z1 | 0 L Z2 | 1 L Z0
+Z2 | 0 L K0=G2 | 1 L Z0
+G3 | 1 R G4 | 1 R G3
+G4 | 0 L X1=G5 | 1 R G4
+G6b=Sd10 | 0 R G7=Sd11 | -
+G7=Sd11 | 1 R G8=Sd12 | -
+G8=Sd12 | 0 R G10=Sd13 | 0 R G9=Sd2
+G9=Sd2 | 1 R H0=Sd3 | 1 R G10=Sd13
+G10=Sd13 | 1 R Q=N0=Sd14 | 1 R G10=Sd13
+H0=Sd3 | 0 R W2=H1=Sd4 | 1 R H0=Sd3
+DN1 | 0 R DN2 | 0 R DN3
+DN3 | 1 R DN2 | 1 R DN3
+DN2 | 1 R W0=DN4 | 1 R DN2
+DN5 | 0 L Z0 | 0 R DN6=Sd19
+DN6=Sd19 | 1 L TL0 | 1 R DN6=Sd19
+TL0 | 0 L Z0 | 1 L TL0
+DH0=Sd5 | 0 R Sd6 | 1 R DH1
+DH1 | 0 R DH2 | 0 R DN3
+DH2 | 1 R DH3 | 1 R DH2
+DH3 | 0 R DH3b | -
+DH3b | 0 R DH4 | -
+DH4 | HALT | 0 L Z0
+Sd6 | 1 R Sd7 | -
+Sd7 | 0 R Sd8 | -
+Sd8 | 1 R A4=G6=Sd9 | -
