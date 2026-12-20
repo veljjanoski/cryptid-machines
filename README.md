@@ -14,6 +14,10 @@ settle an open problem.
 | Riesel | 37 | every odd k < 509203 has some n ≥ 1 with k·2ⁿ − 1 prime | [Riesel/](Riesel/) |
 | Brocard | 21 | n! + 1 is a square for some n > 7 | [Brocard21/](Brocard21/) |
 | Wieferich | 43 | some Wieferich prime other than 1093 and 3511 exists | [Wieferich/](Wieferich/) |
+| Landau (beeping) | 20 | never halts; it beeps finitely often (quasihalts) if and only if there are only finitely many primes n² + 1 | [Landau4/](Landau4/) |
+
+The Landau machine is a beeping Turing machine: it does not halt, and the statement is about how often it
+executes one designated instruction (see its README).
 
 Each folder has the machine's table, the Lean proof (Brocard21: a test script and a link to the proof, which
 is in a pull request to google-deepmind/cryptids) and a README with the statement, the earlier machines and
