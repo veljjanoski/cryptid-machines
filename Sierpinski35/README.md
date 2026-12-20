@@ -1,19 +1,22 @@
-# A 35-state Turing machine for the Sierpiński problem (tested, not proved)
+# A 35-state Turing machine for the Sierpiński problem, proved in Lean
 
-This folder has a 35-state, 2-symbol Turing machine built to halt on the blank tape if and only if every
-odd k < 78557 has some n ≥ 1 with k·2ⁿ + 1 prime.
+This folder has a Lean 4 proof that a 35-state, 2-symbol Turing machine halts on the blank tape if and
+only if every odd k < 78557 has some n ≥ 1 with k·2ⁿ + 1 prime:
 
-**There is no Lean proof yet.** The machine is tested by simulation ([check.py](check.py), see "Tests"
-below). Until a proof is written, the statement above is a claim.
+```lean
+theorem halts_sier35_iff : ConjectureMachines.Halts sier35 ↔
+    ∀ k, Odd k → k < 78557 → ∃ n, 1 ≤ n ∧ Nat.Prime (k * 2 ^ n + 1)
+```
 
-78557 is a Sierpiński number (k·2ⁿ + 1 is composite for every n ≥ 1). So, if the claim holds, deciding
-whether this machine halts would settle whether 78557 is the smallest Sierpiński number.
+The full name is `ConjectureMachines.Sierpinski35.halts_sier35_iff`. 78557 is a Sierpiński number
+(k·2ⁿ + 1 is composite for every n ≥ 1), so deciding whether this one machine halts would settle whether
+78557 is the smallest Sierpiński number.
 
-The 40-state machine in [Sierpinski/](../Sierpinski/) is for the same statement and has a Lean proof.
+The 40-state machine in [Sierpinski/](../Sierpinski/) is for the same statement and also has a Lean proof.
 
 ## What the machine tests itself
 
-By design, the machine tests k = 1, 3, 5, …, 78537, and for each k the exponents n = 1, 2, 3, … until
+The machine tests k = 1, 3, 5, …, 78537, and for each k the exponents n = 1, 2, 3, … until
 k·2ⁿ + 1 is prime, and it halts after the prime for k = 78537. Nine odd k below 78557 are not tested by
 the machine. They have these primes:
 
@@ -29,8 +32,9 @@ the machine. They have these primes:
 | 78553 | 78553·2² + 1 = 314213 |
 | 78555 | 78555·2⁵ + 1 = 2513761 |
 
-So, by design (tested, not proved), the machine halts if and only if every odd k from 1 to 78537 has
-such a prime. With the nine primes above, that is the statement for every odd k < 78557.
+So the machine halts if and only if every odd k from 1 to 78537 has such a prime. The Lean proof checks
+the nine primes above (`good_78539` to `good_78555`: eight by `norm_num`, and 78541·2²⁴ + 1 by Lucas's
+primality test with witness 3), and that gives the statement for every odd k < 78557.
 
 The machine counts down from a start value, and the start-up part has to write that value. Some values
 need fewer states than others, so the machine stops a little early. Two variants stop later:
@@ -41,7 +45,7 @@ need fewer states than others, so the machine stops a little early. Two variants
 | [sier36.txt](sier36.txt) | 36 | 78541 | the last seven rows (no prime above eight digits) |
 | [sier37.txt](sier37.txt) | 37 | 78555 | nothing |
 
-The variants have no Lean proof either; they are tested the same way.
+The two variants have no Lean proof; they are tested by simulation (see "Tests").
 
 ## Earlier machines
 
@@ -73,7 +77,20 @@ cells that the start-up leaves unused. The start-up part was found by a computer
 
 The table is in [sier35.txt](sier35.txt), one state per line: the state name, then the cell for reading
 0, then the cell for reading 1 (`1 R f0_1` = write 1, move right, go to state `f0_1`; `---` = undefined, the
-machine halts). `f0_0`, the first line, is the start state. One cell is undefined: `Dm` reading 0.
+machine halts). `f0_0`, the first line, is the start state. One cell is undefined: `Dm` reading 0. The
+Lean file holds a copy of these rows (comment lines dropped, spacing normalised), and `tableText_eq` checks
+that the machine `sier35` prints back as that copy; Lean does not read the table file itself.
+
+## What the statement means
+
+`Halts`, `Machine`, `step`, `init` and `Machine.ofRows` are copied from
+[google-deepmind/cryptids](https://github.com/google-deepmind/cryptids) (`Cryptids/Machines.lean` at commit
+`a63a9e0`), so `Halts` means the same as in the statements there: the machine, started in state 0 on the
+all-zero tape, reaches an undefined transition. The copy, [Machines.lean](Machines.lean), keeps lines
+55–272 and 317–770 of the original unchanged. It leaves out the table loader, the list of other machines,
+the `module` / `public` markers and three imports that only those parts need.
+
+`Odd` and `Nat.Prime` are Mathlib's.
 
 ## How the machine works
 
@@ -96,7 +113,7 @@ of k + 2 ones, one zero and a block `B` of k·2ⁿ + 2 ones. The machine is in s
   next test begins.
 - **Prime** (`W1`, `W3`, `X`): wipe `B`, add two cells to `K`, go left to the counter.
 - **Counter** (`D0`, `D1`, `Dm`, `ret`): subtract one. If the counter was 0, the borrow runs past the top
-  bit and the machine halts at `Dm` reading 0. By design, this happens only after the prime for
+  bit and the machine halts at `Dm` reading 0. This happens only after the prime for
   k = 78537. Otherwise `ret` goes back to `K`.
 - **New block** (`H`, `R1`, `R2`, `L1`, `L2`): copy `K` into a new block, one cell at a time. The steps of
   "Composite" then erase its last cell and double the rest, which makes `B` = 2k + 2 cells: n = 1 for the
@@ -113,7 +130,35 @@ The two variants have the same parts, except the start-up:
   `Q` reading 0. The test cells O, J, C and E sit in `seed24`, `seed20`, `seed22` and `seed21`. No test
   cell is shared with the start-up.
 
+## The proof
+
+Everything is in [Sierpinski35.lean](Sierpinski35.lean) (about 1400 lines). It follows the proofs of the
+Riesel machine ([Riesel/](../Riesel/)) and the 40-state Sierpiński machine ([Sierpinski/](../Sierpinski/)),
+which use the same primality test and the same counter:
+
+- the machine and one step lemma per cell, generated from the table file (the generator script is not in
+  this repository);
+- `seed`: the blank tape reaches the first test entry (k = 1, n = 1, counter 39268), by computation
+  (`seed_369`: 369 steps);
+- the primality test (`stage3_loop`, `kernel_loop` and the lemmas before them): adapted from the kernel part
+  of `Cryptids/Goldbach19.lean` in google-deepmind/cryptids pull request 47 by Teruhashisama, by way of
+  `Riesel37.lean` and `Sierpinski40.lean`; the entry and the two exits are restated (the file header lists
+  the changes);
+- `test_entry`, `test_prime`, `test_comp`, `test_spec`: what the test does on the tape of this machine;
+- `copy_loop`, `double_loop`, `scan_double`, `new_block`: the copy of `K` and the doubling in place;
+  `prime_path`: wipe and `K` += 2;
+- `ctr_dec`, `next_k`, `halt_k`: the counter;
+- `round_comp`, `round_prime`, `round_halt`: one test and what follows it;
+- `good_78539` to `good_78555`: the nine primes (`prime_1317699321857` for 78541·2²⁴ + 1);
+- `reach`, `halts_iff_of_test`, `halts_sier35_iff`: the main theorem.
+
+There is no `sorry`. `halts_sier35_iff` uses only Lean's standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`); `tableText_eq` uses only `propext`. The end of the file checks these lists with
+`#guard_msgs`, so the build fails if they change.
+
 ## Tests
+
+These simulation tests were written before the proof. For the two variants they are the only check.
 
 ```
 python check.py sier35.txt 39268
@@ -149,11 +194,30 @@ Two more tests were run with tools that are not in this repository:
 
 Not tested: rounds with large k or large n. The single rounds stop at k = 25 and n = 4. From the blank
 tape, `check.py` reaches k = 29 and the longer run k = 31. The counter is stepped through every value only
-with k = 1. One round near k = 78000 is far too long to simulate. For all of that the claim rests on the
-design: every round runs the same states. A Lean proof would close this gap.
+with k = 1. One round near k = 78000 is far too long to simulate. For the 35-state machine the Lean proof
+covers all of this. For the two variants the claim rests on the design: every round runs the same states.
+
+## Building
+
+Install [elan](https://github.com/leanprover/elan), then, in the root folder of the repository:
+
+```
+lake exe cache get
+lake build
+```
+
+This uses Lean `v4.35.0-rc4` and Mathlib `1f414401` (pinned in `lake-manifest.json`). With the Mathlib cache
+in place, the build takes a few minutes. Lake warns that `Machines.lean` and `Sierpinski35.lean` do not use
+Lean's module system; this does not affect the proof.
 
 ## Licence
 
-MIT ([LICENSE](../LICENSE)).
+MIT ([LICENSE](../LICENSE)), except [Machines.lean](Machines.lean), which is copied from
+google-deepmind/cryptids and stays under Apache 2.0 (Google LLC; text in [LICENSE-APACHE](../LICENSE-APACHE)).
+Parts of `Sierpinski35.lean` are adapted from Apache 2.0 sources (Copyright 2026 Google LLC): the tape and
+step helpers from `Cryptids/ErdosTernary15.lean` of the same repository, and the primality test lemmas.
+These lemmas come from `Cryptids/Goldbach19.lean` of its pull request 47 (author Teruhashisama), by way of
+`Riesel/Riesel37.lean` and `Sierpinski/Sierpinski40.lean`. The adapted parts stay under Apache 2.0; the file
+header lists them and the changes.
 
 Claude (Anthropic) was used as assistant.
