@@ -16,6 +16,7 @@ settle an open problem.
 | Wieferich | 43 | some Wieferich prime other than 1093 and 3511 exists | [Wieferich/](Wieferich/) |
 | x³ + y³ + z³ = 114 | 512 | the equation has an integer solution | [Cubes114/](Cubes114/) |
 | Landau (beeping) | 20 | never halts; it beeps finitely often (quasihalts) if and only if there are only finitely many primes n² + 1 | [Landau4/](Landau4/) |
+| Union-closed sets | 249 | Frankl's union-closed sets conjecture is false | [UnionClosed/](UnionClosed/) |
 
 The Landau machine is a beeping Turing machine: it does not halt, and the statement is about how often it
 executes one designated instruction (see its README).
