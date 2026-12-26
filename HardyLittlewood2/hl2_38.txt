@@ -1,0 +1,41 @@
+; 38-state, 2-symbol Turing machine that halts on the blank tape if and only if the second Hardy-Littlewood conjecture is false. Start state: E (first row).
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state). HALT (Zs reading 0) is the only undefined cell: the machine halts if it reads it.
+; A name a=b=c means that the states a, b, c of hl2_50.txt are merged into one state.
+E | 1 L W=p2 | 1 L N
+LL | 1 R RR | 1 L LL
+M | 0 R G | 1 L B
+G | 1 R G | 0 R H
+H | 1 R I | 1 R H
+I | 0 L A | 0 L L
+L | 1 L F | 1 L L
+F | 1 R M | 0 L F
+B | 0 R M | 0 L B
+A | 1 L K | 1 L A
+K | 1 L V | 1 R D
+N | 0 L B | 0 L N
+D | 1 L E | 0 L E
+V | 1 L D | 1 L LL
+W=p2 | 1 R PR | 0 L p3
+RR | 1 L E1=Bf=Tf | 1 R RR
+E1=Bf=Tf | 1 R Ba=Ta | 0 L D
+PR | 0 L p1=Bn1 | 1 R PR
+p1=Bn1 | 0 R Bn2 | 1 L W=p2
+p3 | 0 L H | 0 L p4=Bc
+p4=Bc | 1 L AQ1=SR1 | 0 R H2a=H1s
+Ba=Ta | 0 L E1=Bf=Tf | 1 R Bb
+Bb | 0 R p1=Bn1 | 1 L p4=Bc
+Bn2 | 1 R Xa | 1 R Bn3
+Bn3 | 0 L AQ1=SR1 | 0 R H1a
+H1a | 0 R H2a=H1s | 1 R H1a
+H2a=H1s | 0 R H3a=H2s | 1 R H2a=H1s
+H3a=H2s | 0 R H4a=H3s | 1 R H1a
+H4a=H3s | 0 R H5a=H4s | 1 R H2a=H1s
+H5a=H4s | 0 R Xs | 0 L p1=Bn1
+Xa | 1 L AR1 | 1 R Xa
+AR1 | 0 L AR2 | 1 L AR1
+AR2 | 0 L AR1 | 1 L p1=Bn1
+AQ1=SR1 | 0 L AQ2=SR2 | 1 L AQ1=SR1
+AQ2=SR2 | 0 L AQ1=SR1 | 1 R E1=Bf=Tf
+Xs | 0 L Ys | 1 R Xs
+Ys | 0 R p4=Bc | 0 L Zs
+Zs | HALT | 1 L AQ1=SR1

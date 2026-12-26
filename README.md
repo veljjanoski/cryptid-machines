@@ -17,6 +17,8 @@ settle an open problem.
 | x³ + y³ + z³ = 114 | 512 | the equation has an integer solution | [Cubes114/](Cubes114/) |
 | Landau (beeping) | 20 | never halts; it beeps finitely often (quasihalts) if and only if there are only finitely many primes n² + 1 | [Landau4/](Landau4/) |
 | Union-closed sets | 249 | Frankl's union-closed sets conjecture is false | [UnionClosed/](UnionClosed/) |
+| Second Hardy-Littlewood | 38 | the second Hardy-Littlewood conjecture is false: π(x + y) > π(x) + π(y) for some x, y ≥ 2 | [HardyLittlewood2/](HardyLittlewood2/) |
+| Gilbreath | 36 | Gilbreath's conjecture is false: in the triangle of absolute differences of the primes, some row after the first does not start with 1 | [Gilbreath/](Gilbreath/) |
 
 The Landau machine is a beeping Turing machine: it does not halt, and the statement is about how often it
 executes one designated instruction (see its README).
@@ -26,7 +28,7 @@ is in a pull request to google-deepmind/cryptids) and a README with the statemen
 the credits.
 
 [Core12/](Core12/) is not a machine: it holds a 12-state primality test and its Lean proof, shared by the
-machines that use it (Legendre and Oppermann).
+machines that use it (Legendre, Oppermann, Hardy-Littlewood and Gilbreath).
 
 Two earlier machines, both with Lean proofs, are in their own repositories:
 [riesel-machine](https://github.com/veljjanoski/riesel-machine) (45 states, the Riesel problem) and

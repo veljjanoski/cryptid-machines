@@ -1,6 +1,6 @@
 name = "CryptidMachines"
 version = "0.1.0"
-defaultTargets = ["Sierpinski", "Sierpinski35", "Core12", "Legendre", "Oppermann", "Riesel", "Wieferich", "Landau4", "Cubes114", "UnionClosed"]
+defaultTargets = ["Sierpinski", "Sierpinski35", "Core12", "Legendre", "Oppermann", "Riesel", "Wieferich", "Landau4", "Cubes114", "UnionClosed", "HardyLittlewood2", "Gilbreath"]
 
 [leanOptions]
 autoImplicit = false
@@ -39,3 +39,9 @@ name = "Cubes114"
 
 [[lean_lib]]
 name = "UnionClosed"
+
+[[lean_lib]]
+name = "HardyLittlewood2"
+
+[[lean_lib]]
+name = "Gilbreath"

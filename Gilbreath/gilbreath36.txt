@@ -1,0 +1,39 @@
+; 36-state, 2-symbol Turing machine that halts on the blank tape if and only if Gilbreath's conjecture is false. Start state: k3 (first row).
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state). HALT (k3 reading 1) is the only undefined cell: the machine halts if it reads it.
+; A name a=b means that the states a and b of gilbreath39.txt are merged into one state. The cell of D reading 0 is used only in the start-up; it is not in gilbreath39.txt.
+k3 | 1 L w1 | HALT
+M | 0 R G | 1 L B
+G | 1 R G | 0 R H
+H | 1 R I | 1 R H
+I | 0 L A | 0 L L
+L | 1 L F | 1 L L
+F | 1 R M | 0 L F
+B | 0 R M | 0 L B
+A | 1 L K | 1 L A
+K | 1 L V | 1 R D
+N | 0 L B | 0 L N
+D | 1 L H | 0 L E=k2
+E=k2 | 0 L k3 | 1 L N
+V | 1 R PR | 1 L LL
+LL | 1 R RR | 1 L LL
+RR | 1 L E1=k1 | 1 R RR
+E1=k1 | 0 L E=k2 | 0 L D
+PR | 0 L p1=e1 | 1 R PR
+p1=e1 | 0 L ya | 0 R c
+h1 | 1 R c | 1 L h1
+c | 0 R xt | 0 R j0
+j0 | 0 R j1 | 1 R j0
+j1 | 0 R jz | 0 R j2
+j2 | 1 R pA | 1 R r1
+r1 | 0 R r2 | 1 R r1
+r2 | 0 L p1=e1 | 1 R r1
+ya | 0 L h1 | 0 L yb
+yb | 1 L ya | 1 L yb
+jz | 0 L E1=k1 | 1 R pB
+pB | 1 R pA | 1 R pB
+pA | 0 L l1 | 0 R pB
+l1 | 0 L l2 | 1 L l1
+l2 | 0 L h1 | 1 L l1
+xt | 1 R c | 1 R c
+w1 | 0 L w2 | 1 L w1
+w2 | 0 L D | 1 L w1

@@ -1,0 +1,53 @@
+; 50-state, 2-symbol Turing machine, the readable form of the 38-state machine in hl2_38.txt. Start state: E (first row).
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state). HALT and - are undefined cells; HALT (Zs reading 0) is the only one the machine reads.
+; The Lean proof is about this table; hl2_38.txt follows from it by merging states (the state map fmap in Table.lean).
+E | 1 L W | 1 L N
+LL | 1 R RR | 1 L LL
+M | 0 R G | 1 L B
+G | 1 R G | 0 R H
+H | 1 R I | 1 R H
+I | 0 L A | 0 L L
+L | 1 L F | 1 L L
+F | 1 R M | 0 L F
+B | 0 R M | 0 L B
+A | 1 L K | 1 L A
+K | 1 L V | 1 R D
+N | 0 L B | 0 L N
+D | 1 L E | 0 L E
+V | 1 L D | 1 L LL
+W | 1 R PR | -
+RR | 1 L E1 | 1 R RR
+E1 | - | 0 L D
+PR | 0 L p1 | 1 R PR
+p1 | - | 1 L p2
+p2 | 1 R PR | 0 L p3
+p3 | 0 L H | 0 L p4
+p4 | 1 L AQ1 | 0 R H1s
+Bf | 1 R Ba | -
+Ba | - | 1 R Bb
+Bb | 0 R Bn1 | 1 L Bc
+Bc | - | 0 R H1s
+Bn1 | 0 R Bn2 | 1 L p2
+Bn2 | 1 R Xa | 1 R Bn3
+Bn3 | 0 L AQ1 | 0 R H1a
+Tf | 1 R Ta | -
+Ta | 0 L E1 | 1 R Bb
+H1a | 0 R H2a | 1 R H1a
+H2a | 0 R H3a | 1 R H1s
+H3a | 0 R H4a | 1 R H1a
+H4a | 0 R H5a | 1 R H2a
+H5a | 0 R Xs | 0 L Bn1
+Xa | 1 L AR1 | 1 R Xa
+AR1 | 0 L AR2 | 1 L AR1
+AR2 | 0 L AR1 | 1 L Bn1
+AQ1 | 0 L AQ2 | 1 L AQ1
+AQ2 | 0 L AQ1 | 1 R Tf
+H1s | 0 R H2s | 1 R H1s
+H2s | 0 R H3s | 1 R H1a
+H3s | 0 R H4s | 1 R H2a
+H4s | 0 R Xs | -
+Xs | 0 L Ys | 1 R Xs
+Ys | 0 R p4 | 0 L Zs
+Zs | HALT | 1 L SR1
+SR1 | 0 L SR2 | 1 L SR1
+SR2 | 0 L SR1 | 1 R Bf
