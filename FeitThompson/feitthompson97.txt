@@ -1,0 +1,100 @@
+; 97-state, 2-symbol table: the readable design of the 73-state machine in feitthompson73.txt. It has no start-up and is not run from the blank tape.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state). HALT and - are undefined cells; HALT (P reading 1) is the only one that is ever read.
+; The Lean proof is about this table; feitthompson73.txt follows from it by merging states (the state map fmap in Table.lean) and adding the start-up.
+M | 0 R G | 1 L B
+G | 1 R G | 0 R H
+H | 1 R I | 1 R H
+I | 0 L A | 0 L L
+L | 1 L F | 1 L L
+F | 1 R M | 0 L F
+B | 0 R M | 0 L B
+A | 1 L K | 1 L A
+K | 1 L Q | 1 R D
+N | 0 L B | 0 L N
+D | - | 0 L E
+E | - | 1 L N
+Q | 0 L Q2 | 1 L S
+Q2 | 0 R sp1 | 0 R PT1
+PT1 | 0 R x2 | -
+S | 1 R sp5 | 1 L S
+U | 0 R W | 0 L V
+V | 0 R V3 | 1 R U
+V3 | 0 R V4 | -
+V4 | 1 R W3 | -
+W | 1 R sp6 | -
+W3 | 0 L D | 1 R W3
+sp1 | 1 R sp2 | -
+sp2 | 0 R q6 | 1 R sp2
+sp4 | - | 1 L sp5
+sp5 | - | 1 L sp6
+sp6 | - | 0 L U
+f | 1 R s0 | 1 R f
+s0 | - | 0 R s1
+s1 | 0 R x1 | 1 R e
+e | 0 R e2 | 1 R e
+e2 | 0 L ap | 1 R e
+ap | 1 L l | -
+l | 0 L l2 | 1 L l
+l2 | 0 R g1 | 1 L l
+g1 | 0 R f | -
+x1 | - | 1 R x2
+x2 | 1 R a1 | 1 R x3
+x3 | 0 L c1 | 1 R x4
+x4 | 0 R u | 0 R s1
+a1 | - | 0 R a2
+a2 | 0 R a3 | 1 R a2
+a3 | 1 R a4 | -
+a4 | 0 R a5 | -
+a5 | 1 R a6 | -
+a6 | 1 R a7 | -
+a7 | 1 L m1 | -
+m1 | 0 L m2 | 1 L m1
+m2 | 1 L m3 | 1 L m1
+m3 | 0 L m4 | 1 L m3
+m4 | 1 L m5 | -
+m5 | 0 R m6 | 1 L m5
+m6 | - | 1 R s0
+c1 | - | 0 R u
+u | 0 R u2 | 1 R u
+u2 | 0 L u3 | 1 R u
+u3 | 0 L r2 | -
+p2 | 0 R p3 | 1 R p2
+p3 | 1 R p4 | -
+p4 | 0 R p5 | -
+p5 | 1 L n1 | -
+n1 | 0 L n2 | 1 L n1
+n2 | 1 L n3 | 1 L n1
+n3 | 0 R x1 | 1 L n3
+g | 0 R g | 0 R b
+b | 0 R c | 1 R b
+c | 1 L r1 | 1 R c
+r1 | 0 L r2 | 1 L r1
+r2 | 0 L k1 | 1 L r3
+r3 | 0 R g | 1 L r3
+k1 | 0 L k1 | 0 L k2
+k2 | 0 L t | 1 R g
+t | 0 L d | 0 R f2
+f2 | 1 R f2 | 1 L f3
+f3 | - | 0 R g
+d | 1 R z0 | 1 L R3
+z0 | 1 R zb | -
+zb | 0 R z1 | -
+z1 | 1 R z1 | 1 L z2
+z2 | - | 0 R p2
+FG | 0 R FG | 0 R FB
+FB | 0 R FC | 1 R FB
+FC | 1 R P | 1 R FC
+P | 0 R P2 | HALT
+P2 | 0 L PB | 1 R q1
+PB | 0 L R1 | -
+R1 | 0 L R2 | 1 L R1
+R2 | 0 R FG | 1 L R3
+R3 | 0 R FG | 1 L R3
+q1 | 0 L q2 | 1 R q1
+q2 | 0 L q3 | 0 L q1
+q3 | 0 L q4 | -
+q4 | 0 L q4 | 1 L q5
+q5 | - | 0 L q6
+q6 | - | 1 L q7
+q7 | 0 L q8 | -
+q8 | 1 L D | 1 L sp4

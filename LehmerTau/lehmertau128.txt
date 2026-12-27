@@ -1,0 +1,131 @@
+; 128-state, 2-symbol table: the readable design of the 133-state machine in lehmertau133.txt. It has no start-up and is not run from the blank tape.
+; One state per line: name, cell for reading 0 | cell for reading 1 (write, move, next state). HALT and - are undefined cells; HALT (x6 reading 0) is the only one that is ever read.
+; The Lean proof is about this table; lehmertau133.txt follows from it by merging states (the state map fmap in Table.lean) and adding the start-up.
+M | 0 R G | 1 L B
+G | 1 R G | 0 R H
+H | 1 R I | 1 R H
+I | 0 L A | 0 L L
+L | 1 L F | 1 L L
+F | 1 R M | 0 L F
+B | 0 R M | 0 L B
+A | 1 L K | 1 L A
+N | 0 L B | 0 L N
+D | - | 0 L E
+E | - | 1 L N
+K | 0 R z0 | 1 R D
+i1 | 0 L i2 | 1 L i1
+i2 | 1 L f | 1 L i3
+i3 | 0 R i4 | 1 L i3
+i4 | 1 L c | 0 R z0
+f | 1 L f | 1 R g
+g | 0 L i4 | 0 L c
+z0 | 0 R z1 | 1 R z0
+z1 | 0 R z2 | 1 R z0
+z2 | 0 L g | 1 R z0
+c | - | 1 L c2
+c2 | 0 L i2 | 1 L c3
+c3 | 0 L c4 | 1 L i1
+c4 | 0 L c | 1 R q1
+q1 | 0 R q2 | -
+q2 | 0 R q3 | 1 R q2
+q3 | 0 R q4 | 1 R q3
+gl | 0 L ga | 0 R K
+s1 | 0 L s2 | 1 R s1
+s2 | - | 1 L s3
+s3 | - | 0 R s4
+s4 | 0 R s6 | 1 R s4
+s6 | 1 L gl1 | 1 R s6
+gl1 | 0 R t1 | 0 R K
+t1 | 0 L t2 | 1 R t1
+t2 | - | 1 L t3
+t3 | - | 0 L t4
+t4 | 1 L t5 | 1 L t4
+t5 | - | 0 L t6
+t6 | 1 L t7 | -
+t7 | 0 R na | 0 R e0
+q4 | 0 R q5 | 1 R q4
+q5 | 0 R q6 | 1 R q5
+q6 | 0 R q7 | 1 R q6
+q7 | 1 L gl | 1 R q7
+e0 | 0 R e1 | 1 R e0
+e1 | 0 R e2 | 1 R e0
+e2 | 0 L y | 1 R e0
+y | 0 L y | 1 L yg
+yg | 0 L yh | 1 L yg
+yh | 0 L e5 | 1 L e6
+e5 | - | 1 L e6
+e6 | 0 L u4 | 1 R z0
+u4 | 1 L u5 | 1 L u4
+u5 | - | 0 L u6
+u6 | 1 L u7 | -
+u7 | 1 L pa | 0 L yg
+na | 0 R nb | 1 R na
+nb | 0 R nc | 1 R nb
+nc | 0 R nd | 1 R nc
+nd | - | 1 R ne
+ne | - | 1 R nf
+nf | 1 L ba | 0 R e0
+pa | - | 1 L pb
+pb | 0 L u4 | 1 R pc
+pc | - | 1 R pd
+pd | - | 0 R cz0
+cz0 | 0 R cz1 | 1 R cz0
+cz1 | 0 R cz2 | 1 R cz0
+cz2 | 1 L yg | 1 R cz0
+ga | - | 1 L gb
+gb | 0 R va | 1 R gc
+gc | 0 R s1 | 1 R gc
+va | 0 R vb | 1 R va
+vb | 0 L S1 | 1 R vb
+S1 | - | 1 L S2
+S2 | - | 0 L S3
+S3 | - | 0 L S4
+S4 | - | 1 L S5
+S5 | - | 0 L S6
+S6 | 1 L mx | 1 L S6
+ba | - | 1 L bb
+bb | - | 1 L bc
+bc | 0 L bd | -
+bd | - | 1 L be
+be | 1 L bf | -
+bf | 0 L bg | 1 L bf
+bg | - | 1 L bh
+bh | 0 L bi | -
+bi | - | 0 R d0
+d0 | 0 R d1 | 1 R d0
+d1 | 0 R d2 | 1 R d0
+d2 | 0 R w8 | 1 R d2
+ez | 0 R ez | 0 R er
+er | 0 L gz | 0 R er
+gz | 0 L gz | 1 L sc0
+sc0 | 0 L sc1 | 1 L sc0
+sc1 | 1 R a0 | 1 L sc0
+a0 | 0 R a1 | -
+a1 | 0 R a2 | 1 R a1
+a2 | 0 R G1 | 1 R a2
+G1 | 1 L R1 | 0 R v
+v | 1 R v2 | 1 R v
+v2 | 0 L sc0 | 0 R v
+R1 | 0 L R1 | 1 L R2
+R2 | 0 L R3 | 1 L T1
+R3 | - | 0 L R4
+R4 | - | 1 L R5
+R5 | - | 0 L R6
+R6 | 1 L R7 | 1 L R6
+R7 | - | 1 L R8
+R8 | 0 L R1 | 0 L R1
+T1 | 0 L T2 | 1 L T1
+T2 | 0 L T3 | 1 L T2
+T3 | 0 L T4 | 1 L T3
+T4 | 0 L S1 | 1 L T4
+mx | 0 L mv | 1 L mx
+mv | 1 L ma | 1 L mv
+ma | 1 R z0 | 1 L mb
+mb | 0 L ma | 0 L mv
+w8 | 0 R w8 | 0 R w9
+w9 | 1 L x5 | 0 L w5
+w5 | 0 L w5 | 0 L w6
+w6 | 0 R ez | 1 R w8
+x5 | 0 L x5 | 1 L x6
+x6 | HALT | 1 R el
+el | 0 R ez | 0 L el

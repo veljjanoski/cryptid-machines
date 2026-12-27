@@ -2,8 +2,8 @@
 
 This folder is not a machine. It holds a unary primality test that takes 12 states of a 2-symbol Turing
 machine, and a Lean 4 proof of what it does, stated for any machine that contains it.
-[../Legendre/](../Legendre/), [../Oppermann/](../Oppermann/), [../HardyLittlewood2/](../HardyLittlewood2/) and
-[../Gilbreath/](../Gilbreath/) use it.
+[../Legendre/](../Legendre/), [../Oppermann/](../Oppermann/), [../HardyLittlewood2/](../HardyLittlewood2/),
+[../Gilbreath/](../Gilbreath/), [../FeitThompson/](../FeitThompson/) and [../LehmerTau/](../LehmerTau/) use it.
 
 ## What it does
 

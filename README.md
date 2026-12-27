@@ -19,6 +19,8 @@ settle an open problem.
 | Union-closed sets | 249 | Frankl's union-closed sets conjecture is false | [UnionClosed/](UnionClosed/) |
 | Second Hardy-Littlewood | 38 | the second Hardy-Littlewood conjecture is false: π(x + y) > π(x) + π(y) for some x, y ≥ 2 | [HardyLittlewood2/](HardyLittlewood2/) |
 | Gilbreath | 36 | Gilbreath's conjecture is false: in the triangle of absolute differences of the primes, some row after the first does not start with 1 | [Gilbreath/](Gilbreath/) |
+| Feit–Thompson | 73 | the Feit–Thompson conjecture is false: (p^q − 1)/(p − 1) divides (q^p − 1)/(q − 1) for some distinct primes p, q | [FeitThompson/](FeitThompson/) |
+| Lehmer τ | 133 | Lehmer's conjecture is false: Ramanujan's τ(n) = 0 for some n ≥ 1 | [LehmerTau/](LehmerTau/) |
 
 The Landau machine is a beeping Turing machine: it does not halt, and the statement is about how often it
 executes one designated instruction (see its README).
@@ -28,7 +30,7 @@ is in a pull request to google-deepmind/cryptids) and a README with the statemen
 the credits.
 
 [Core12/](Core12/) is not a machine: it holds a 12-state primality test and its Lean proof, shared by the
-machines that use it (Legendre, Oppermann, Hardy-Littlewood and Gilbreath).
+machines that use it (Legendre, Oppermann, Hardy-Littlewood, Gilbreath, Feit–Thompson and Lehmer τ).
 
 Two earlier machines, both with Lean proofs, are in their own repositories:
 [riesel-machine](https://github.com/veljjanoski/riesel-machine) (45 states, the Riesel problem) and
