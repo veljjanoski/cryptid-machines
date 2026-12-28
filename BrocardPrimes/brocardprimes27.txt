@@ -1,0 +1,33 @@
+; 27-state, 2-symbol Turing machine that halts on the blank tape if and only if Brocard's conjecture is false
+; (for every n >= 2 there are at least four primes between the squares of the n-th and the (n+1)-th prime; 2 is the first prime).
+; Start state: A (first row). One state per line: name | cell for reading 0 | cell for reading 1 (write, move, next state).
+; HALT (S1, S2, S3, S4 reading 0) are the cells on which the machine halts. Every other cell is read in the run.
+; Lean proof: Main.lean (m27_halts_iff). States A D M G H I L F B K N E: the 12-state primality core (Core12);
+; E reading 0 is not a core cell: it is the first step after a prime.
+A | 1 L K | 1 L A
+D | 0 L D | 0 L E
+M | 0 R G | 1 L B
+G | 1 R G | 0 R H
+H | 1 R I | 1 R H
+I | 0 L A | 0 L L
+L | 1 L F | 1 L L
+F | 1 R M | 0 L F
+B | 0 R M | 0 L B
+K | 1 L V | 1 R D
+N | 0 L B | 0 L N
+E | 1 R W | 1 L N
+V | 0 R AP | 0 R Y
+Y | 0 R FL | 1 R Y
+FL | 1 L T | 1 R FL2
+FL2 | 1 L T | 1 L T
+T | 0 L Z | 1 L T
+Z | 0 R K | 1 L Z
+AP | 0 R P1 | 1 R AP
+P1 | 0 R E | 0 R Q
+Q | 0 R S1 | 0 L D
+W | 1 L R | 1 R W
+R | 0 L D | 1 L R
+S1 | HALT | 0 R S2
+S2 | HALT | 0 R S3
+S3 | HALT | 0 R S4
+S4 | HALT | 0 L D
