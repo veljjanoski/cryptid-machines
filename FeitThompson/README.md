@@ -31,7 +31,7 @@ Write rep(b, n) = 1 + b + … + b^(n−1) = (b^n − 1)/(b − 1). This machine 
 
 - **what is searched**: for primes x < y only rep(y, x) ∣ rep(x, y) can hold, because rep(x, y) is the
   larger number. So the machine goes through the pairs of primes x < y and tests that one divisibility
-  (in his proof: `rep_lt`, `ft_iff`; here: `gsum_lt_rep`, `counter_iff` in [NT.lean](NT.lean), proved
+  (in Reams's proof: `rep_lt`, `ft_iff`; here: `gsum_lt_rep`, `counter_iff` in [NT.lean](NT.lean), proved
   anew);
 - **Horner's rule** for rep: rep(b, n + 1) = b · rep(b, n) + 1, one round per unit of the exponent;
 - **the step from a readable table to the final one** by merging states whose cells do not clash. This is
@@ -39,11 +39,11 @@ Write rep(b, n) = 1 + b + … + b^(n−1) = (b^n − 1)/(b − 1). This machine 
   own.
 
 What is different: the numbers are tested for primality one by one by a 12-state test on a single block
-(his machine keeps the list of all primes found so far and divides by them); the two big numbers are made
+(Reams's machine keeps the list of all primes found so far and divides by them); the two big numbers are made
 as *distances*, runs of zeros that a rolling block leaves behind, and only the smaller one is then filled
-in as a block (his machine appends copies of a block); the divisibility test is one more roll (his machine steps two cyclic holes); and the
+in as a block (Reams's machine appends copies of a block); the divisibility test is one more roll (Reams's machine steps two cyclic holes); and the
 pairs with x = 2 are left out, since rep(y, 2) = y + 1 is even and rep(2, y) is odd. The table was designed
-for this layout and is not derived from his table, and no Lean code of that machine is used.
+for this layout and is not derived from Reams's table, and no Lean code of that machine is used.
 
 This machine uses a 12-state primality test, in [../Core12/](../Core12/). It is a variant of the primality
 kernel of `goldbach_19` by Teruhashisama

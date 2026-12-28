@@ -52,7 +52,7 @@ The two variants have no Lean proof; they are tested by simulation (see "Tests")
 Earlier machines for the same statement, both with Lean proofs:
 
 - 60 states, Charlie Reams ([calr3/tinycryptids](https://github.com/calr3/tinycryptids), `sierpinski/`,
-  October 2026), merged from his 83-state design;
+  October 2026), merged from Reams's 83-state design;
 - 40 states ([Sierpinski/](../Sierpinski/) in this repository, December 2026). When this was written, the
   [bbchallenge wiki, Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids) listed it as the record.
 

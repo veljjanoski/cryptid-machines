@@ -22,7 +22,7 @@ in Δ = q ∏ (1 − qᵏ)²⁴ = q − 24q² + 252q³ − 1472q⁴ + …
   ([calr3/tinycryptids](https://github.com/calr3/tinycryptids/tree/main/lehmertau), November 2026), with a
   Lean proof that the machine halts if and only if
   65 σ₁₁(n) + 691 σ₅(n) = 174132 Σ σ₅(i) σ₅(n − i) for some n. By a classical identity the difference of
-  the two sides is 756 τ(n); that identity is not part of his Lean proof. The
+  the two sides is 756 τ(n); that identity is not part of that Lean proof. The
   [bbchallenge wiki, Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids) listed it as the record
   before this machine.
 
@@ -45,13 +45,13 @@ This machine has in common with Reams's machine:
   the method of `tools/minimize.py` in calr3/tinycryptids; the merge here was found with a script of its
   own.
 
-What is different: the formula (below: only σ = σ₁, powers of n and small constants, where his has fifth and
-eleventh powers of the divisors); no copies are made (his machine copies a divisor five or eleven times
+What is different: the formula (below: only σ = σ₁, powers of n and small constants, where Reams's has fifth and
+eleventh powers of the divisors); no copies are made (Reams's machine copies a divisor five or eleven times
 for a power and erases the copies; here a power of n is a row of digits that stand on the tape all the
 time, and the divisor is read where the hole of its block stands); the divisor lists come from the
 12-state primality test of this repository; the tape is used in two readings (see "The boundary term");
 and the statement is about τ itself, with the identity proved in Lean. The table was designed for this
-layout and is not derived from his table, and no Lean code of that machine is used.
+layout and is not derived from Reams's table, and no Lean code of that machine is used.
 
 This machine uses the 12-state primality test in [../Core12/](../Core12/), here as a search for the
 divisors of a block, one after the other. It is a variant of the primality kernel of `goldbach_19` by

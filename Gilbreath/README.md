@@ -49,11 +49,11 @@ From Reams's machine come:
   round takes a cell from the block `B` or, when `B` is used up, adds a cell to a new block `Z`, which is
   the next `L`.
 
-What is different: the list is updated where it stands (his machine rebuilds it as a queue at the other end
+What is different: the list is updated where it stands (Reams's machine rebuilds it as a queue at the other end
 of the tape), so in every round the blocks behind move by one cell; when `B` is the longer block, what is
 left of it is the next `L` at once; the sizes of the blocks; the primality test, with the number under test
 as one block; and the start from the blank tape. The table was designed for this layout and is not derived
-from his table, and no Lean code of that machine is used.
+from Reams's table, and no Lean code of that machine is used.
 
 This machine uses:
 

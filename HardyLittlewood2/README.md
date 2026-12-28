@@ -40,13 +40,13 @@ This machine is built on Reams's machine. From it come:
   counter and back for every cell; and the end of a check, where the counter with two more cells is the new
   block and the top cursor stays parked in the block of the oldest gap;
 - **the states of the check**: the 28 states `Bf` to `SR2` of the 50-state table are 28 of the 47 states
-  of the function `check()` in his `hardylittlewood2/build.py`, mirrored, under his state names. Of their
-  50 defined cells, 37 are his cells, 8 are changed and 5 are new; his other 19 check states are not used.
-  The halting cell (`Zs` reading 0) is his;
+  of the function `check()` in Reams's `hardylittlewood2/build.py`, mirrored, under the state names used there. Of their
+  50 defined cells, 37 are Reams's cells, 8 are changed and 5 are new; the other 19 check states of that function are not used.
+  The halting cell (`Zs` reading 0) is Reams's;
 - **the step from a readable table to the final one** by merging states whose cells do not clash: the
-  method of his `tools/minimize.py`. The merge here was found with a script of its own.
+  method of Reams's `tools/minimize.py`. The merge here was found with a script of its own.
 
-What is different: the primality test, with the number under test as one block `M` where his machine has
+What is different: the primality test, with the number under test as one block `M` where Reams's machine has
 two blocks for a trial division; the size of a block (g + 1 cells for a gap g); one set of states for the
 moves of both cursors; the states that start and end a check; and the start from the blank tape, found by a
 search. The Lean proof is new; no Lean code of that machine is used.
@@ -232,7 +232,7 @@ MIT ([LICENSE](../LICENSE)), with these exceptions:
   `Cryptids/ErdosTernary15.lean` of the same repository (Apache 2.0, Copyright 2026 Google LLC) and stay
   under Apache 2.0; the file header there says so.
 - The cells of the check that come from the table of Charlie Reams's machine (see "Earlier machines") are
-  his work. They are in [hl2_50.txt](hl2_50.txt), [hl2_38.txt](hl2_38.txt) and [Table.lean](Table.lean).
-  His repository states no licence, so the MIT licence here does not cover them.
+  Reams's work. They are in [hl2_50.txt](hl2_50.txt), [hl2_38.txt](hl2_38.txt) and [Table.lean](Table.lean).
+  That repository states no licence, so the MIT licence here does not cover them.
 
 Claude (Anthropic) was used as assistant.

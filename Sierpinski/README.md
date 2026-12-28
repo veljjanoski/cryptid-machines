@@ -16,7 +16,7 @@ The full name is `ConjectureMachines.Sierpinski40.halts_sier40_iff`. 78557 is a 
 
 The earlier record for the same statement is 60 states: Charlie Reams
 ([calr3/tinycryptids](https://github.com/calr3/tinycryptids), `sierpinski/`, October 2026), with a Lean
-proof; it is merged from his 83-state design. The
+proof; it is merged from Reams's 83-state design. The
 [bbchallenge wiki, Cryptids page](https://wiki.bbchallenge.org/wiki/Cryptids) listed it as the record
 before this machine.
 
